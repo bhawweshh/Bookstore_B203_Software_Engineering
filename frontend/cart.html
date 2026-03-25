@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Library Selection | Astraeus Books</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <nav id="navbar" class="scrolled">
+        <div class="container nav-content">
+            <a href="index.html" class="logo">ASTRAEUS</a>
+            <div class="nav-icons">
+                <a href="shop.html" style="color: inherit; text-decoration: none;">Continue Browsing</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container" style="padding-top: 150px;">
+        <h1 style="font-size: 3rem; margin-bottom: 3rem; border-bottom: 2px solid var(--primary); padding-bottom: 1rem; width: fit-content;">Your Selection</h1>
+
+        <div style="display: grid; grid-template-columns: 1fr 400px; gap: 4rem;">
+            <!-- Cart Items -->
+            <div id="cart-container">
+                <!-- Cart items will be loaded dynamically -->
+                <div class="loading">Loading your collection...</div>
+            </div>
+
+            <!-- Summary -->
+            <aside>
+                <div style="background: var(--bg-white); padding: 3rem; border: 1px solid var(--border-color); position: sticky; top: 150px;">
+                    <h2 style="margin-bottom: 2rem; border-bottom: 1px solid var(--border-color); padding-bottom: 1rem; font-size: 1.5rem;">Order Details</h2>
+                    
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                        <span style="color: var(--text-muted); font-size: 0.9rem;">Subtotal</span>
+                        <span id="subtotal" style="font-weight: 600;">$0.00</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                        <span style="color: var(--text-muted); font-size: 0.9rem;">Estimated Tax</span>
+                        <span id="tax" style="font-weight: 600;">$0.00</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 2.5rem; border-top: 1px solid var(--border-color); padding-top: 1.5rem;">
+                        <span style="font-size: 1.2rem; font-weight: 700;">Total</span>
+                        <span id="total" style="font-size: 1.5rem; font-weight: 800; color: var(--primary);">$0.00</span>
+                    </div>
+
+                    <a href="checkout.html" id="checkout-btn" class="btn btn-primary" style="width: 100%; text-align: center; padding: 1.2rem; border-radius: 4px;">Proceed to Finalize</a>
+                    <p style="text-align: center; color: var(--text-light); font-size: 0.75rem; margin-top: 2rem; text-transform: uppercase; letter-spacing: 1px;">
+                        <i class="fas fa-shield-alt"></i> Secure Transmission
+                    </p>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <script src="js/app.js"></script>
+    <script src="js/cart.js"></script>
+</body>
+</html>

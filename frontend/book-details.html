@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Details | Astraeus Books</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <nav id="navbar" class="scrolled">
+        <div class="container nav-content">
+            <a href="index.html" class="logo">ASTRAEUS</a>
+            <div class="nav-icons">
+                <a href="shop.html" style="color: inherit; text-decoration: none;">Back to Shop</a>
+                <a href="cart.html" style="color: inherit;"><i class="fas fa-shopping-cart"></i> <span id="cart-count">0</span></a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container" style="padding-top: 150px; padding-bottom: 6rem;">
+        <div id="book-details-container" style="display: grid; grid-template-columns: 450px 1fr; gap: 6rem; align-items: start;">
+            <!-- Content will be loaded dynamically -->
+            <div class="loading">Sourcing the volume...</div>
+        </div>
+    </main>
+
+    <script src="js/app.js"></script>
+    <script>
+        const BOOK_API = '/api/books';
+        const detailsContainer = document.getElementById('book-details-container');
+
+        const fetchBookDetails = async () => {
+            const params = new URLSearchParams(window.location.search);
+            const id = params.get('id');
+
+            if (!id) {
+                detailsContainer.innerHTML = '<h1>Book ID not found</h1>';
+                return;
+            }
+
+            try {
+                const response = await fetch(`${BOOK_API}/${id}`);
+                const book = await response.json();
+
+                if (response.ok) {
+                    displayBookDetails(book);
+                } else {
+                    detailsContainer.innerHTML = `<h1>Error: ${book.message}</h1>`;
+                }
+            } catch (err) {
+                console.error('Error fetching book details:', err);
+                detailsContainer.innerHTML = '<h1>Something went wrong</h1>';
+            }
+        };
+
+        const displayBookDetails = (book) => {
+            detailsContainer.innerHTML = `
+                <div style="position: sticky; top: 150px;">
+                    <img src="${book.imageUrl}" alt="${book.title}" style="width: 100%; border-radius: 4px; box-shadow: 20px 20px 60px rgba(0,0,0,0.1);">
+                </div>
+                <div>
+                    <p style="color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 2rem;">${book.category}</p>
+                    <h1 style="font-size: 4rem; margin-bottom: 1rem; line-height: 1;">${book.title}</h1>
+                    <p style="font-size: 1.5rem; color: var(--text-muted); margin-bottom: 3rem;">By ${book.author}</p>
+                    
+                    <div style="background: var(--bg-white); border: 1px solid var(--border-color); padding: 3rem; margin-bottom: 3rem;">
+                        <p style="font-size: 1.1rem; line-height: 1.8; color: var(--text-main);">${book.description}</p>
+                    </div>
+
+                    <div style="display: flex; gap: 4rem; margin-bottom: 4rem; padding-bottom: 2rem; border-bottom: 1px solid var(--border-color);">
+                        <div>
+                            <p style="font-size: 0.75rem; text-transform: uppercase; color: var(--text-light); margin-bottom: 0.5rem; letter-spacing: 1px;">Price</p>
+                            <p style="font-size: 2rem; font-weight: 800; color: var(--primary);">$${book.price.toFixed(2)}</p>
+                        </div>
+                        <div>
+                            <p style="font-size: 0.75rem; text-transform: uppercase; color: var(--text-light); margin-bottom: 0.5rem; letter-spacing: 1px;">Rating</p>
+                            <p style="font-size: 2rem; font-weight: 800; color: var(--primary);">${book.rating}<span style="font-size: 1rem; color: var(--text-light);"> / 5.0</span></p>
+                        </div>
+                        <div>
+                            <p style="font-size: 0.75rem; text-transform: uppercase; color: var(--text-light); margin-bottom: 0.5rem; letter-spacing: 1px;">In Stock</p>
+                            <p style="font-size: 2rem; font-weight: 800; color: var(--primary);">${book.stock || 0}</p>
+                        </div>
+                    </div>
+
+                    <button onclick="addToCart('${book._id}', '${book.title}', ${book.price}, '${book.imageUrl}')" class="btn btn-primary" style="padding: 1.5rem 4rem; font-size: 1.1rem; border-radius: 4px;">
+                        Acquire this Volume
+                    </button>
+                </div>
+            `;
+        };
+
+        document.addEventListener('DOMContentLoaded', fetchBookDetails);
+    </script>
+</body>
+</html>

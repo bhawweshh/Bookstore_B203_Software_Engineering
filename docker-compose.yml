@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      - MONGO_URI=mongodb+srv://bhaweshkumar_db_user:mA5QGNBqC9akxfbT@cluster0.ma7s8cg.mongodb.net/bookstore?retryWrites=true&w=majority&appName=Cluster0
+      - JWT_SECRET=super_secure_bookstore_secret_12345
+      - NODE_ENV=production
+    depends_on:
+      - db
+
+  db:
+    image: mongo:latest
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+
+volumes:
+  mongodb_data:
